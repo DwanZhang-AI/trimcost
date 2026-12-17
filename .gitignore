@@ -1,0 +1,36 @@
+# Local Python environments and build products
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.coverage*
+htmlcov/
+.DS_Store
+
+# Local credentials and client configuration
+.env
+.env.*
+*.pem
+*.key
+*.p12
+credentials*.json
+secrets*.json
+
+# Private input data, experiments and model receipts
+runs/
+artifacts/
+outputs/
+data/
+model_logs/
+*.jsonl
+*.jsonl.gz
+*.zip
+*.log
+*.sqlite*
+*.sock
+/inventory-settings.json

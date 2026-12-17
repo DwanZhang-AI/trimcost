@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 256" width="900" height="256" role="img" aria-labelledby="title desc">
+  <title id="title">How requests pass through the TrimCost HTTP proxy</title>
+  <desc id="desc">The application points its SDK to the proxy. An eligible request follows the matched policy. Otherwise the proxy forwards the request to the configured upstream unchanged.</desc>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #516264; font-size: 16px }
+    .name { fill: #122e30; font-size: 19px; font-weight: 700; letter-spacing: -.5px }
+    .green { fill: #007360 }
+    .page { fill: #fff }
+    .panel { fill: #f4f8f7; stroke: #dce7e4 }
+    .link { fill: none; stroke: #6b8181; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round }
+    .feedback { stroke: #008c75; stroke-width: 2.2 }
+    .art { fill: #fff; stroke: #163a3a; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round }
+    .shade { fill: #d5e6e2 }
+    .mint { fill: #96ead1 }
+    .teal { fill: #1ac399 }
+    .edge { fill: #088871 }
+    .ink { fill: #163a3a }
+    .shadow { fill: #2a6459; opacity: .12; stroke: none }
+    @media (prefers-color-scheme: dark) {
+      .page { fill: #0d1117 }
+      .panel { fill: #151e24; stroke: #2b3e42 }
+      .name { fill: #edf7f6 }
+      text { fill: #b8c9cf }
+      .link { stroke: #8faaaa }
+      .green { fill: #5fdbba }
+      .feedback { stroke: #44caa8 }
+      .art { stroke: #102729 }
+      .shadow { fill: #000; opacity: .3 }
+    }
+  </style>
+  <defs>
+    <pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r=".85" fill="#66968e" opacity=".18"/>
+    </pattern>
+  </defs>
+  <rect width="900" height="256" rx="20" class="page"/>
+  <rect x="195" y="10" width="510" height="236" rx="24" class="panel"/>
+  <rect x="195" y="10" width="510" height="236" rx="24" fill="url(#grid)"/>
+
+  <g class="link">
+    <path d="M150 100h92m-7-5 7 5-7 5M665 100h85m-7-5 7 5-7 5"/>
+    <path d="M347 100h16q20 0 20 20v25q0 20 20 20H632q16 0 16-16v-32q0-17 17-17"/>
+    <path d="m602 160 7 5-7 5"/>
+    <path class="feedback" d="M347 100h16q20 0 20-20 0-19 20-19H632q16 0 16 16v6q0 17 17 17m-63-44 7 5-7 5"/>
+  </g>
+
+  <g class="art">
+    <!-- The existing application. -->
+    <g transform="translate(95 97)">
+      <path class="shadow" d="M-46 28 0 8 47 25 0 46Z"/>
+      <path d="m-39 21 44-20 38 18v4L-1 43l-38-18Z" class="shade"/>
+      <path d="M-39 21 5 1 43 19-1 39Z"/>
+      <path d="m-27 21 31-14 16 7-31 14Z" class="shade" stroke-width="1.4"/>
+      <path d="m-21 23 31-14m-25 16 31-13M5 26l9-4" stroke-width="1.3"/>
+      <path d="M-39 21-44-18 0-38l5 2 5 38-44 20Z" class="shade"/>
+      <path d="M-34 22-39-16 5-36 10 2Z" class="mint"/>
+      <path d="M-30 15-34-13 1-29 5-1Z" class="ink"/>
+      <path d="m-25-10 7 3-6 9m12-4 9-4" fill="none" stroke="#82ffdc" stroke-width="2.8"/>
+    </g>
+
+    <!-- The HTTP proxy checks request scope and policy eligibility. -->
+    <g transform="translate(298 100)">
+      <path class="shadow" d="M-41 18 0-2 41 18 0 40Z"/>
+      <g id="rack">
+        <path class="shade" d="M-38 0V14L0 33 38 14V0Z"/>
+        <path d="M-38 0 0 19v14l-38-19Z"/>
+        <path class="mint" d="M0-19 38 0 0 19-38 0Z"/>
+        <path d="M-31 11l10 5m13 6 1 0.5" stroke-width="2.8"/>
+        <path d="M20 14v5m4-7v5m4-7v5m4-7v5" stroke-width="1.6"/>
+      </g>
+      <use href="#rack" y="-18"/>
+      <path class="teal" d="M0-37 38-18 0 1-38-18Z"/>
+      <path fill="none" stroke="#fff" stroke-width="2.4" d="m-14-18 13-6 5 2m-9 8 5 2 14-6m-7-4-15 7m11-7 5-1-1 3m-14 3-2 3 6-1"/>
+    </g>
+
+    <!-- Configured upstream. -->
+    <g transform="translate(805 100)">
+      <ellipse class="shadow" cx="0" cy="34" rx="42" ry="7"/>
+      <path class="teal" d="M-32 23Q-46 19-46 5q0-13 12-18 2-24 23-24 19 0 27 15 16-6 23 6l5 9-7 23-52 16Z"/>
+      <g transform="matrix(1 -.24 0 1 3 7)">
+        <path d="M-24 22a17 17 0 0 1-2-34c3-25 35-29 43-6 30-6 33 40 6 40Z"/>
+        <path class="mint" d="m0-15 13 8V7L0 15-13 7V-7Z"/>
+        <path d="M0 15V0l13-7M0 0l-13-7" fill="none"/>
+      </g>
+    </g>
+  </g>
+
+  <g transform="translate(95 170)">
+    <text class="name">Agent SDK</text>
+    <text y="24">Point the base URL<tspan x="0" dy="20">to TrimCost</tspan></text>
+  </g>
+  <g transform="translate(298 170)">
+    <text class="name green">HTTP proxy</text>
+    <text y="24">Check which<tspan x="0" dy="20">policy applies</tspan></text>
+  </g>
+  <g transform="translate(521 0)">
+    <text y="47" class="name green">Apply actions</text>
+    <text y="86">One eligible policy</text>
+    <text y="151" class="name">Pass through</text>
+    <text y="190">Original request</text>
+  </g>
+  <g transform="translate(805 170)">
+    <text class="name">Model API</text>
+    <text y="24">OpenAI or<tspan x="0" dy="20">Anthropic</tspan></text>
+  </g>
+</svg>

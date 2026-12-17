@@ -1,0 +1,210 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 466" width="900" height="466" role="img" aria-labelledby="title desc">
+  <title id="title">How TrimCost searches for a cheaper policy</title>
+  <desc id="desc">The trace analyst finds expensive steps. The optimizer combines actions and the builder prepares a trial policy. The trial runner compares it with the baseline. Quality checks, cost including cache credits, and latency inform the decision hub. It can start another round, recommend the best eligible policy, or keep the baseline.</desc>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #516264; font-size: 16px }
+    .name { fill: #122e30; font-size: 19px; font-weight: 700; letter-spacing: -.5px }
+    .note { font-size: 14px; font-weight: 600; fill: #566969 }
+    .green { fill: #007360 }
+    .page { fill: #fff }
+    .panel { fill: #f4f8f7; stroke: #dce7e4 }
+    .link { fill: none; stroke: #6b8181; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round }
+    .feedback { stroke: #008c75; stroke-width: 2.2 }
+    .art { fill: #fff; stroke: #163a3a; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round }
+    .shade { fill: #d5e6e2 }
+    .mint { fill: #96ead1 }
+    .teal { fill: #1ac399 }
+    .edge { fill: #088871 }
+    .ink { fill: #163a3a }
+    .shadow { fill: #2a6459; opacity: .12; stroke: none }
+    @media (prefers-color-scheme: dark) {
+      .page { fill: #0d1117 }
+      .panel { fill: #151e24; stroke: #2b3e42 }
+      .name { fill: #edf7f6 }
+      text, .note { fill: #b8c9cf }
+      .link { stroke: #8faaaa }
+      .green { fill: #5fdbba }
+      .feedback { stroke: #44caa8 }
+      .art { stroke: #102729 }
+      .shadow { fill: #000; opacity: .3 }
+    }
+  </style>
+  <defs>
+    <pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r=".85" fill="#66968e" opacity=".18"/>
+    </pattern>
+    <g id="knob">
+      <path class="edge" d="M-6-3v4a6 3.5 0 0 0 12 0v-4Z"/>
+      <ellipse cy="-3" rx="6" ry="3.5" class="mint"/>
+    </g>
+    <g id="plate">
+      <path d="M-40-1v5Q-40 6-37 7.5L-3 25q3 1.5 6 0L37 7.5Q40 6 40 4v-5Z"/>
+      <path d="m-37-3 34-17.5q3-1.5 6 0L37-3q6 3 0 6L3 20.5q-3 1.5-6 0L-37 3q-6-3 0-6Z"/>
+      <path d="M0 21.5v4"/>
+    </g>
+    <g id="coin">
+      <path d="M-23 0V9a23 10 0 0 0 46 0V0Z"/>
+      <path d="M-17 8v6M-12 10v6M-7 11v6M-2 12v6" stroke-width="1.35"/>
+      <ellipse rx="23" ry="10"/>
+    </g>
+    <path id="arrow" d="M0 0h95m-7-5 7 5-7 5"/>
+  </defs>
+  <rect width="900" height="466" rx="20" class="page"/>
+  <rect x="216" y="10" width="673" height="446" rx="24" class="panel"/>
+  <rect x="216" y="10" width="673" height="446" rx="24" fill="url(#grid)"/>
+
+  <g class="link">
+    <use href="#arrow" x="165" y="86"/>
+    <use href="#arrow" x="392" y="86"/>
+    <use href="#arrow" x="609" y="86"/>
+    <path d="M765 214v44m-5-7 5 7 5-7"/>
+    <use href="#arrow" transform="translate(704 310) scale(-1 1)"/>
+    <use href="#arrow" transform="translate(487 310) scale(-1 1)"/>
+    <use href="#arrow" transform="translate(260 310) scale(-1 1)"/>
+    <path class="feedback" d="M331 258v-44m-5 7 5-7 5 7"/>
+  </g>
+  <text x="392" y="241" class="note green">Next round</text>
+  <text x="700" y="241" class="note">Trial results</text>
+
+  <g class="art">
+    <!-- Trace analyst: three request records and a lens. -->
+    <g transform="translate(102 86)">
+      <ellipse class="shadow" cx="0" cy="34" rx="41" ry="7"/>
+      <g transform="matrix(.95 -.34 0 1 -31 -11)">
+        <rect x="-6" y="-10" width="55" height="46" rx="4" class="shade"/>
+        <rect x="0" y="-5" width="55" height="46" rx="4" class="mint"/>
+        <rect x="6" y="0" width="55" height="46" rx="4"/>
+        <path d="M7 10H60M16 18H43M16 25H50M16 32H33"/>
+        <path d="M13 5h1m4 0h1m4 0h1" stroke-width="2.7"/>
+      </g>
+      <path d="M24 20l15 11a3.7 3.7 0 0 1-5 6L19 25Z" class="ink"/>
+      <circle cx="14" cy="14" r="15" class="teal"/>
+      <circle cx="14" cy="14" r="11" fill="#e8fff8"/>
+      <path d="m8 14 3-1 2-5 3 11 2-5 3-1" stroke-width="1.65" fill="none"/>
+    </g>
+
+    <!-- Optimizer: an isometric set of controls. -->
+    <g transform="translate(331 86)">
+      <path class="shadow" d="M-47 14 0-10 47 14 0 39Z"/>
+      <path class="shade" d="M-44-4V6Q-44 9-40 11L-4 30Q0 32 4 30L40 11Q44 9 44 6V-4Z"/>
+      <path d="M0 21V31M33 11l5-2.6"/>
+      <g transform="matrix(.83 .44 -.83 .44 0 -5)">
+        <rect x="-28" y="-28" width="56" height="56" rx="5" stroke-width="2.4"/>
+        <path d="M-15-19v38M0-19v38M15-19v38" stroke-width="3.2"/>
+      </g>
+      <g transform="translate(-5 -15)">
+        <use href="#knob"/>
+        <use href="#knob" x="-4" y="13"/>
+        <use href="#knob" x="22" y="13"/>
+      </g>
+    </g>
+
+    <!-- Builder: ordered layers form one trial policy. -->
+    <g transform="translate(548 86)">
+      <path class="shadow" d="M-41 22 0 2 41 22 0 43Z"/>
+      <use href="#plate" y="14" class="teal"/>
+      <use href="#plate" y="-1" class="mint"/>
+      <use href="#plate" y="-16"/>
+      <path fill="none" d="m-8-23-9 2 4 6m18 4 10-2-4-6M5-24l-12 15" stroke-width="2.2"/>
+    </g>
+
+    <!-- The same task under two policies. -->
+    <g transform="translate(765 86)">
+      <path class="shadow" d="M-43 21 8 2 45 20 1 40Z"/>
+      <g transform="matrix(.92 -.36 0 1 -37 -22)">
+        <rect x="-4" y="-2" width="45" height="49" rx="4" class="shade"/>
+        <rect width="45" height="49" rx="4"/>
+        <path d="M1 10h43M6 5h1m4 0h1m4 0h1"/>
+        <path d="m14 39 8-19h2l8 19m-14-7h10" fill="none" stroke-width="3.4"/>
+      </g>
+      <g transform="matrix(.92 -.36 0 1 1 -10)">
+        <rect x="-4" y="-2" width="45" height="49" rx="4" class="edge"/>
+        <rect width="45" height="49" rx="4" class="mint"/>
+        <path d="M1 10h43M6 5h1m4 0h1m4 0h1"/>
+        <path d="M16 39V20h8c8 0 8 9 0 9h-8m8 0c9 0 9 10 0 10h-8" fill="none" stroke-width="3.4"/>
+      </g>
+    </g>
+
+    <!-- Grade the candidate against the original criteria. -->
+    <g transform="translate(765 310)">
+      <ellipse class="shadow" cx="1" cy="36" rx="31" ry="6"/>
+      <path class="edge" d="m3-39 6 3 17 48L3 38l-7-3Q-33 27-33-19q22-8 36-20Z"/>
+      <path class="mint" d="M9-36q9 7 22 8C35 2 24 21 3 38-27 29-27 2-27-16Q-7-23 9-36Z"/>
+      <path d="M9-27q7 5 15 5C26 0 18 15 3 29-16 22-19 5-20-11Q-5-17 9-27Z"/>
+      <path d="m-9 3 8 6 15-20" fill="none" stroke="#008970" stroke-width="5"/>
+    </g>
+
+    <!-- Cost accounting: cached and ordinary tokens. -->
+    <g transform="translate(548 310)">
+      <ellipse class="shadow" cx="0" cy="30" rx="44" ry="9"/>
+      <use href="#coin" x="-16" y="11"/>
+      <use href="#coin" x="-16" y="1"/>
+      <use href="#coin" x="-16" y="-9"/>
+      <use href="#coin" x="-16" y="-19"/>
+      <ellipse cx="-16" cy="-19" rx="15" ry="5.5" class="shade" stroke-width="1.2"/>
+      <use href="#coin" x="17" y="15" class="teal"/>
+      <use href="#coin" x="17" y="5" class="mint"/>
+      <ellipse cx="17" cy="5" rx="15" ry="5.5" stroke-width="1.2" class="teal"/>
+    </g>
+
+    <!-- Decision hub: a single controller ranks all eligible trials. -->
+    <g transform="translate(331 310)">
+      <path class="shadow" d="M-46 17 0-6 46 17 0 40Z"/>
+      <path d="m-40-1-7-4m16-1-7-4m16-1-7-4m16-1-7-4M40-1l7-4M31-6l7-4m-16-1 7-4m-16-1 7-4" stroke-width="2.7"/>
+      <use href="#plate" y="2" class="ink"/>
+      <path d="m-40 10-7 4m16 1-7 4m16 1-7 4m16 1-7 4M40 10l7 4m-16 1 7 4m-16 1 7 4m-16 1 7 4" stroke-width="2.7"/>
+      <use href="#plate" y="-6" class="shade"/>
+      <g transform="translate(0 -15) scale(.72)">
+        <use href="#plate" y="7" class="edge"/>
+        <use href="#plate" class="teal"/>
+        <path d="M-15 0 0-8 15 0 0 8Z" stroke="#fff" stroke-width="3.5" fill="none"/>
+      </g>
+    </g>
+
+    <!-- Output: a recommendation. -->
+    <g transform="translate(102 310)">
+      <ellipse class="shadow" cx="0" cy="36" rx="35" ry="6"/>
+      <g transform="matrix(.98 -.29 0 1 -27 -23)">
+        <path class="shade" d="m0 0-5-2v57q0 3 5 5h49l-4-56Z"/>
+        <path d="M0 0h35l14 15v45H0Z"/>
+        <path d="M35 0v15h14Z" class="mint"/>
+        <path d="M9 13h13M9 23h28M9 31h20M9 39h12"/>
+      </g>
+      <circle cx="17" cy="17" r="17" class="teal"/>
+      <path d="m9 17 5 5 11-12" fill="none" stroke="#143a3a" stroke-width="3.4"/>
+    </g>
+  </g>
+
+  <g transform="translate(102 154)">
+    <text class="name">Trace analyst</text>
+    <text y="24">Find costly steps<tspan x="0" dy="20">in raw traces</tspan></text>
+  </g>
+  <g transform="translate(331 154)">
+    <text class="name">Optimizer</text>
+    <text y="24">Choose actions<tspan x="0" dy="20">and their order</tspan></text>
+  </g>
+  <g transform="translate(548 154)">
+    <text class="name">Builder</text>
+    <text y="24">Turn actions into<tspan x="0" dy="20">a test policy</tspan></text>
+  </g>
+  <g transform="translate(765 154)">
+    <text class="name">Trial runner</text>
+    <text y="24">Compare the policy<tspan x="0" dy="20">with the baseline</tspan></text>
+  </g>
+  <g transform="translate(102 378)">
+    <text class="name green">Recommendation</text>
+    <text y="24">Best eligible policy<tspan x="0" dy="20">or the baseline</tspan></text>
+  </g>
+  <g transform="translate(331 378)">
+    <text class="name green">Decision hub</text>
+    <text y="24">Rank trials and<tspan x="0" dy="20">decide when to stop</tspan></text>
+  </g>
+  <g transform="translate(548 378)">
+    <text class="name">Cost &amp; latency</text>
+    <text y="24">Include cache credits<tspan x="0" dy="20">and check p95</tspan></text>
+  </g>
+  <g transform="translate(765 378)">
+    <text class="name">Quality agent</text>
+    <text y="24">Check results against<tspan x="0" dy="20">the fixed criteria</tspan></text>
+  </g>
+</svg>
