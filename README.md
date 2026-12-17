@@ -1,6 +1,6 @@
 # TrimCost
 
-**Find a cheaper way to run an AI agent while checking that it still completes the task.**
+**Find a cheaper way to run an AI agent.**
 
 TrimCost analyzes one batch of agent traces, proposes combinations of changes, and compares them with the current workflow. It records what ran, what changed, and why a candidate was selected or rejected. A standalone HTTP proxy can apply supported policies to OpenAI and Anthropic requests.
 
